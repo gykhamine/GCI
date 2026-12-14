@@ -58,10 +58,10 @@
     </header>
 
     <div class="trust-band">
-        <div class="trust-item"><span class="trust-icon">⚙️</span> Fedora Core Engine</div>
-        <div class="trust-item"><span class="trust-icon">🐍</span> Django Ready Stack</div>
-        <div class="trust-item"><span class="trust-icon">💾</span> Stockage SquashFS</div>
-        <div class="trust-item"><span class="trust-icon">🌐</span> Local & Public Cloud</div>
+        <div class="trust-item"><span class="trust-icon"></span> Fedora Core Engine</div>
+        <div class="trust-item"><span class="trust-icon"></span> Django Ready Stack</div>
+        <div class="trust-item"><span class="trust-icon"></span> Stockage SquashFS</div>
+        <div class="trust-item"><span class="trust-icon"></span> Local & Public Cloud</div>
     </div>
 
     <section id="architecture">
@@ -74,17 +74,17 @@
 
         <div class="services-grid">
             <div class="service-card">
-                <div class="service-card-icon">🔒</div>
+                <div class="service-card-icon"></div>
                 <h3>Système Immuable</h3>
                 <p>Fidèle à l'architecture SquashFS, le système d'exploitation est scellé. Un autostart redirige dynamiquement vers le live initramfs. Résultat : aucune fausse manipulation utilisateur ne peut briser le cœur de la machine.</p>
             </div>
             <div class="service-card">
-                <div class="service-card-icon">💾</div>
+                <div class="service-card-icon"></div>
                 <h3>Le concept de "Cartouche"</h3>
                 <p>Dans la partition EFI, le dossier unique <em>Gykhamine</em> agit comme une cartouche de jeu rétro. Changez ce dossier (via un zip ou un dépôt GitHub), et vous modifiez instantanément toute l'application et sa logique métier globale.</p>
             </div>
             <div class="service-card">
-                <div class="service-card-icon">🚀</div>
+                <div class="service-card-icon"></div>
                 <h3>Django ready-to-code</h3>
                 <p>Pas d'installation de dépendances fastidieuses. L'écosystème intègre nativement l'environnement d'exécution nécessaire pour faire tourner vos applications web à forte interaction sociale dès le premier boot.</p>
             </div>
@@ -100,24 +100,24 @@
 
         <div class="services-grid">
             <div class="service-card">
-                <div class="service-card-icon">🪟</div>
+                <div class="service-card-icon"></div>
                 <h3>Depuis Windows</h3>
                 <p style="line-height:1.9;"><strong>GUI — Rufus :</strong> télécharger <a href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a>, sélectionner la clé USB, choisir <code>gykhamine.iso</code> via « SÉLECTIONNER », laisser GPT/UEFI par défaut, cliquer sur « DÉMARRER » et confirmer l'effacement.</p>
                 <p style="line-height:1.9;"><strong>GUI — Ventoy :</strong> télécharger <a href="https://www.ventoy.net" target="_blank" rel="noopener">Ventoy</a>, lancer <code>Ventoy2Disk.exe</code>, sélectionner la clé, cliquer sur « Install », puis glisser-déposer <code>gykhamine.iso</code> à la racine.</p>
                 <p style="line-height:1.9;"><strong>CLI — Ventoy :</strong> dans une invite de commandes administrateur, dans le dossier Ventoy :</p>
                 <pre style="background:#0a0a0a; border:1px solid #2a2a2a; border-radius:8px; padding:12px 16px; overflow-x:auto; font-size:0.9em; margin:12px 0;"><code>Ventoy2Disk.exe VTOYCLI /I /Drive:X:
 copy gykhamine.iso X:\</code></pre>
-                <p style="font-size:0.9em; opacity:0.8; margin-top:12px;">⚠️ Remplacez <code>X:</code> par la lettre réelle de votre clé — une erreur effacera le disque choisi. Redémarrer ensuite et sélectionner la clé USB dans le menu de boot (F12 / F2 / Échap selon la marque).</p>
+                <p style="font-size:0.9em; opacity:0.8; margin-top:12px;">Attention : remplacez <code>X:</code> par la lettre réelle de votre clé — une erreur effacera le disque choisi. Redémarrer ensuite et sélectionner la clé USB dans le menu de boot (F12 / F2 / Échap selon la marque).</p>
             </div>
 
             <div class="service-card">
-                <div class="service-card-icon">🐧</div>
+                <div class="service-card-icon"></div>
                 <h3>Depuis Linux</h3>
                 <p style="line-height:1.9;"><strong>CLI — dd :</strong> identifier la clé avec <code>lsblk</code> (ex. <code>/dev/sdb</code>) puis graver :</p>
                 <pre style="background:#0a0a0a; border:1px solid #2a2a2a; border-radius:8px; padding:12px 16px; overflow-x:auto; font-size:0.9em; margin:12px 0;"><code>sudo dd if=gykhamine.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
                 <p style="line-height:1.9;"><strong>GUI — Gestionnaire de disques :</strong> ouvrir <strong>GNOME Disks</strong> (<em>Disques</em>), sélectionner la clé USB, cliquer sur ⋮ → « Restaurer l'image disque… », choisir <code>gykhamine.iso</code> et confirmer.</p>
                 <p style="line-height:1.9;"><strong>GUI — Ventoy :</strong> télécharger <a href="https://www.ventoy.net" target="_blank" rel="noopener">Ventoy</a> pour Linux, installer sur la clé, puis copier <code>gykhamine.iso</code> à la racine.</p>
-                <p style="font-size:0.9em; opacity:0.8; margin-top:12px;">⚠️ Remplacez <code>/dev/sdX</code> par le périphérique réel de votre clé — une erreur effacera le disque choisi. Sur KDE, l'outil équivalent est <a href="https://apps.kde.org/partitionmanager/" target="_blank" rel="noopener">KDE Partition Manager</a> ou <a href="https://etcher.balena.io" target="_blank" rel="noopener">BalenaEtcher</a>. Redémarrer ensuite et sélectionner la clé USB dans le menu de boot.</p>
+                <p style="font-size:0.9em; opacity:0.8; margin-top:12px;">Attention : remplacez <code>/dev/sdX</code> par le périphérique réel de votre clé — une erreur effacera le disque choisi. Sur KDE, l'outil équivalent est <a href="https://apps.kde.org/partitionmanager/" target="_blank" rel="noopener">KDE Partition Manager</a> ou <a href="https://etcher.balena.io" target="_blank" rel="noopener">BalenaEtcher</a>. Redémarrer ensuite et sélectionner la clé USB dans le menu de boot.</p>
             </div>
         </div>
 
