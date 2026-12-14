@@ -1,331 +1,626 @@
-/* =========================================================
-   GYKHAMINE OS - PALETTE CORRIGÉE (BLEU NUIT + OR + SLATE)
-   ========================================================= */
+/* ═══════════════════════════════════════════════════════════════
+   GCI — Gykhamine OS · Page d'accueil
+   Identité : Fond blanc · Or mat · Teal · Navy
+   CSS propre — sélecteurs alignés sur index.html
+   ═══════════════════════════════════════════════════════════════ */
+
+/* --- 1. POLICES & VARIABLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap');
+
 :root {
   /* Fonds */
-  --bg-header: #050B1A;        /* Header fondu dans le bleu nuit */
-  --bg-main: #050B1A;          /* Fond bleu nuit profond */
-  --bg-card: #0B152C;          /* Fond des blocs/boutons secondaires */
-  
-  /* Textes (Fini le gris terne, place au gris bleuté clair) */
-  --text-primary: #FFFFFF;     /* Titres blancs */
-  --text-secondary: #CBD5E1;   /* Paragraphe "Une dérivation..." : gris bleuté clair */
-  --text-muted: #94A3B8;       /* Sous-titres : gris bleuté moyen */
-  
-  /* Accents */
-  --accent-gold: #EAB308;      /* Or lumineux (titres dorés) */
-  --accent-gold-dark: #D4AF37; /* Or classique */
-  --accent-orange: #7C2D12;    /* Bouton téléchargement (brun/or foncé) */
-  --accent-orange-hover: #9A3412;
-  
-  /* Bleu vif pour le logo / bordures */
-  --accent-blue: #3B82F6;      /* Bleu royal */
-  --accent-blue-light: #60A5FA;/* Bleu clair pour bordures */
-  --accent-blue-dark: #1E3A8A; /* Bleu profond */
-  
-  /* Bordures */
-  --border-subtle: rgba(148, 163, 184, 0.25);
-  --border-gold: rgba(234, 179, 8, 0.4);
-  --border-blue: rgba(59, 130, 246, 0.4);
-  
-  /* Typographie */
-  --font-serif: 'Georgia', 'Times New Roman', serif;
-  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --bg:           #ffffff;
+  --bg1:          #f7f5f0;
+  --bg2:          #efece4;
+  --bg-navy:      #12263a;
+  --bg-dark:      #0d1b2a;
+
+  /* Or mat */
+  --gold:         #b08d4f;
+  --gold2:        #c9a55c;
+  --gold3:        #a67c3d;
+  --gold-lt:      #f5eeda;
+
+  /* Teal */
+  --teal:         #2a7f8f;
+  --teal2:        #1f6470;
+  --teal3:        #3a9aaa;
+  --teal-dark:    #163c46;
+
+  /* Sémantique */
+  --red:          #b3402f;
+
+  /* Texte */
+  --text:         #1c1c1c;
+  --text2:        #4a4a4a;
+  --text3:        #6f6f6f;
+  --text-inv:     #ffffff;
+  --text-dim:     #c9d2db;   /* <-- Gris bleuté clair pour le texte sur fond navy */
+
+  /* Séparateurs & cartes */
+  --sep:          #e3ded4;
+  --sep-navy:     #2a3d52;
+  --card:         #ffffff;
+  --card-alt:     #faf8f3;
+
+  --radius:       10px;
+  --shadow:       0 2px 10px rgba(18,38,58,.07);
+  --shadow-h:     0 8px 24px rgba(18,38,58,.13);
+
+  --font-title:   'Cinzel', serif;
+  --font-body:    'Barlow', sans-serif;
+  --font-cond:    'Barlow Condensed', sans-serif;
 }
 
-/* =========================================================
-   RESET & BASE
-   ========================================================= */
-* {
+/* --- 2. RESET & BASE --- */
+*, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
-
-html, body {
-  width: 100%;
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
   overflow-x: hidden;
-  background-color: var(--bg-main);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+  line-height: 1.65;
+}
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: var(--teal2);
+  text-decoration: none;
+  transition: color .2s;
+}
+a:hover { color: var(--gold3); }
+
+ol, ul {
+  padding-left: 20px;
+  margin-bottom: 15px;
+}
+li {
+  margin-bottom: 6px;
+  font-size: .95rem;
+  color: var(--text2);
+}
+code {
+  background: rgba(176,141,79,.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: .9rem;
+  color: var(--red);
+  word-break: break-word;
+}
+pre {
+  font-family: monospace;
+  background: var(--bg-dark);
+  color: #d6e2ec;
+  padding: 14px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: .88rem;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
 }
 
-/* =========================================================
-   HEADER / NAVIGATION
-   ========================================================= */
-header, .header {
+/* Compensation de la nav sticky pour les ancres */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* --- 3. NAVIGATION --- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid var(--sep);
+  box-shadow: 0 1px 4px rgba(18,38,58,.06);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
-  background-color: var(--bg-header);
-  border-bottom: 1px solid var(--border-subtle);
+  justify-content: space-between;
+  padding: 0 5%;
+  height: 68px;
 }
-
-.header-brand {
+.nav-brand {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-
-/* Petit logo dans le header : suppression du fond gris */
-.header-brand img {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: transparent;
+.nav-logo {
+  width: 34px;
+  height: 34px;
   object-fit: contain;
-  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.5));
+  background: var(--gold-lt);
+  border-radius: 50%;
+  padding: 4px;
 }
-
-.header-brand span {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  letter-spacing: 1.5px;
-  color: var(--text-primary);
-  text-transform: uppercase;
-}
-
-.menu-btn {
-  background-color: var(--accent-orange);
-  color: var(--text-primary);
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  font-size: 0.8rem;
+.nav-brand-name {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.1s ease;
+  color: var(--bg-navy);
+  letter-spacing: 2px;
 }
-
-.menu-btn:hover {
-  background-color: var(--accent-orange-hover);
-}
-
-/* =========================================================
-   HERO SECTION
-   ========================================================= */
-.hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 32px 20px 48px;
-  position: relative;
-}
-
-/* Badge en haut : GCI - PROJET OPEN SOURCE & SOUVERAIN */
-.hero-badge {
-  display: inline-block;
-  border: 1px solid var(--border-gold);
-  border-radius: 999px;
-  padding: 6px 18px;
-  font-size: 0.75rem;
+.nav-cta {
+  background: var(--gold);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-family: var(--font-cond);
+  font-size: .78rem;
+  font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--accent-gold);
-  background: rgba(234, 179, 8, 0.05);
+  transition: background .2s;
+}
+.nav-cta:hover {
+  background: var(--gold3);
+  color: #ffffff;
+}
+
+/* --- 4. HERO --- */
+.hero {
+  position: relative;
+  min-height: 84vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 60px 24px;
+  background: var(--bg-navy);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(176,141,79,.20) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 85% 80%, rgba(42,127,143,.16) 0%, transparent 55%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 840px;
+  width: 100%;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: var(--font-cond);
+  font-size: .75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold2);
+  border: 1px solid rgba(201,165,92,.55);
+  padding: 5px 16px;
+  border-radius: 30px;
+  margin-bottom: 28px;
+  background: rgba(176,141,79,.12);
+}
+.hero-logo-img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin: 0 auto 20px;
+  display: block;
+  filter: drop-shadow(0 2px 10px rgba(0,0,0,.35));
+  border-radius: 50%;
+  background: rgba(255,255,255,.10);
+  padding: 6px;
+}
+.hero h1 {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 5.5vw, 3.8rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.hero-subtitle {
+  font-family: var(--font-title);
+  font-size: clamp(.85rem, 2vw, 1.15rem);
+  color: var(--gold2);
+  letter-spacing: 2px;
   margin-bottom: 28px;
 }
 
-/* Bouton flottant avec les 4 carrés (à gauche) */
-.floating-grid-btn {
-  position: absolute;
-  top: 70px;
-  left: 10px;
+/* =========================================================
+   CORRECTION ICI : paragraphe "Une dérivation immuable..."
+   ========================================================= */
+.hero-desc {
+  font-size: clamp(.95rem, 1.5vw, 1.05rem);
+  color: #dce4ec; /* <-- Gris bleuté très clair (avant : --text-dim #c9d2db trop terne) */
+  max-width: 640px;
+  margin: 0 auto 40px;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hero-stats {
+  display: flex;
+  gap: clamp(20px, 5vw, 48px);
+  justify-content: center;
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid var(--sep-navy);
+  flex-wrap: wrap;
+}
+.hero-stat-val {
+  font-family: var(--font-title);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--gold2);
+  font-weight: 700;
+  display: block;
+}
+.hero-stat-lbl {
+  font-size: .75rem;
+  color: #dce4ec; /* <-- Harmonisé avec le paragraphe */
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* --- 5. BOUTONS --- */
+.btn-primary {
+  background: var(--gold);
+  color: #ffffff;
+  font-family: var(--font-cond);
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 13px 30px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  transition: background .2s, transform .15s, box-shadow .2s;
+  box-shadow: 0 3px 12px rgba(176,141,79,.28);
+  text-align: center;
+}
+.btn-primary:hover {
+  background: var(--gold3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(176,141,79,.34);
+  color: #ffffff;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--bg-navy);
+  font-family: var(--font-cond);
+  font-size: .88rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 6px;
+  border: 1.5px solid var(--bg-navy);
+  cursor: pointer;
+  display: inline-block;
+  transition: border-color .2s, color .2s, transform .15s;
+  text-align: center;
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold3);
+  transform: translateY(-2px);
+}
+.hero .btn-outline {
+  color: #ffffff;
+  border-color: rgba(255,255,255,.5);
+}
+.hero .btn-outline:hover {
+  border-color: var(--gold2);
+  color: var(--gold2);
+  background: rgba(255,255,255,.06);
+}
+.btn-sm {
+  padding: 9px 20px;
+  font-size: .78rem;
+}
+
+/* --- 6. TRUST BAND --- */
+.trust-band {
+  background: var(--bg);
+  border-bottom: 1px solid var(--sep);
+  padding: 22px 24px;
+  display: flex;
+  justify-content: center;
+  gap: clamp(15px, 4vw, 40px);
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: .83rem;
+  color: var(--text2);
+  font-family: var(--font-cond);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.trust-icon {
+  font-size: 1rem;
+  color: var(--gold3);
+}
+
+/* --- 7. SECTIONS GÉNÉRIQUES --- */
+section {
+  padding: clamp(45px, 8vw, 80px) 24px;
+  position: relative;
+  background: var(--bg);
+}
+.section-header {
+  text-align: center;
+  margin-bottom: clamp(35px, 6vw, 55px);
+}
+.section-tag {
+  font-family: var(--font-cond);
+  font-size: .72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold3);
+  display: block;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+  color: var(--bg-navy);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+.section-lead {
+  font-size: 1rem;
+  color: var(--text2);
+  max-width: 680px;
+  line-height: 1.75;
+  margin: 0 auto;
+}
+.gold-rule {
+  display: block;
   width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-blue);
-  color: var(--text-primary);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 16px auto 0;
+}
+
+/* --- 8. SERVICES (architecture + installation) --- */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.service-card {
+  background: var(--card);
+  border: 1px solid var(--sep);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  box-shadow: var(--shadow);
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-h);
+}
+.service-card-icon {
+  font-size: 1.5rem;
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
-  z-index: 10;
+  background: var(--bg1);
+  border-radius: 8px;
+  border: 1px solid var(--sep);
+  color: var(--gold3);
 }
-
-.floating-grid-btn:hover {
-  border-color: var(--accent-blue-light);
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.45);
-}
-
-/* Logo principal au centre */
-.hero-logo {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  object-fit: contain;
-  margin-bottom: 20px;
-  background: radial-gradient(circle, #1E3A8A 0%, #050B1A 100%);
-  padding: 6px;
-  border: 2px solid var(--accent-blue);
-  box-shadow: 0 0 24px rgba(59, 130, 246, 0.35);
-}
-
-/* Titre principal */
-.hero-title {
-  font-family: var(--font-serif);
-  font-size: 2.2rem;
+.service-card h3 {
+  font-family: var(--font-cond);
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 2px;
-  color: var(--text-primary);
-  margin-bottom: 12px;
+  letter-spacing: 1px;
+  color: var(--bg-navy);
   text-transform: uppercase;
 }
+.service-card p {
+  font-size: .87rem;
+  color: var(--text2);
+  line-height: 1.65;
+  flex-grow: 1;
+}
 
-/* Sous-titre doré */
-.hero-subtitle {
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--accent-gold);
-  max-width: 340px;
-  margin: 0 auto 24px;
+/* --- 9. INSTALLATION : paragraphes internes --- */
+#installation .service-card p {
+  line-height: 1.9;
+}
+#installation .service-card p + p {
+  margin-top: 10px;
+}
+.service-card p:last-child em,
+.service-card p:last-child code {
+  font-size: .9em;
+}
+#installation > p {
+  max-width: 760px;
+  margin: 24px auto 0;
+  text-align: center;
+  opacity: .85;
+  color: var(--text2);
+  font-size: .95rem;
+}
+
+/* --- 10. ARBORESCENCE SYSTÈME --- */
+.folder-tree {
+  font-family: monospace;
+  background: var(--bg-dark);
+  color: #d6e2ec;
+  padding: 20px;
+  border-radius: 6px;
+  margin: 15px auto 0;
+  font-size: .9rem;
   line-height: 1.5;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,.35);
+  overflow-x: auto;
+  max-width: 760px;
+}
+.folder-tree .highlight {
+  color: #e3c078;
+  font-weight: bold;
+}
+.folder-tree .sub-highlight {
+  color: #7fd3e0;
+  font-weight: bold;
+}
+.folder-tree .system-core {
+  color: #ff8a7a;
+  font-weight: bold;
+}
+.folder-tree .comment {
+  color: #8ea3b5;
+  font-style: italic;
 }
 
-/* =========================================================
-   PARAGRAPHE "Une dérivation immuable..." (CORRIGÉ)
-   ========================================================= */
-.hero-description {
-  font-size: 0.95rem;
-  color: var(--text-secondary); /* #CBD5E1 : gris bleuté très clair */
-  max-width: 360px;
-  margin: 0 auto 32px;
-  line-height: 1.7;
-  font-weight: 400;
-  letter-spacing: 0.2px;
-}
-
-/* =========================================================
-   BOUTONS D'ACTION (CTA)
-   ========================================================= */
-.hero-actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  width: 100%;
-  max-width: 400px;
-  margin-bottom: 40px;
-}
-
-.btn-primary {
-  flex: 1.4;
-  background-color: var(--accent-orange);
-  color: var(--text-primary);
-  border: 1px solid rgba(234, 179, 8, 0.25);
-  padding: 14px 18px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 20px rgba(124, 45, 18, 0.4);
-}
-
-.btn-primary:hover {
-  background-color: var(--accent-orange-hover);
-  border-color: var(--accent-gold);
-}
-
-.btn-secondary {
-  flex: 1;
-  background-color: var(--bg-card);
-  color: var(--text-primary);
-  border: 1px solid var(--border-blue);
-  padding: 14px 18px;
-  border-radius: 8px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--accent-blue-light);
-  background-color: #132347;
-}
-
-/* =========================================================
-   SÉPARATEUR & STATISTIQUES
-   ========================================================= */
-.divider {
-  width: 100%;
-  max-width: 380px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--border-blue),
-    transparent
-  );
-  margin: 0 auto 32px;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px 16px;
-  width: 100%;
-  max-width: 380px;
-  margin: 0 auto;
-}
-
-.stat-item {
+/* --- 11. CTA / TARIFICATION --- */
+.cta-section {
+  background: var(--bg1);
+  border-top: 1px solid var(--sep);
+  border-bottom: 1px solid var(--sep);
   text-align: center;
 }
-
-.stat-item.full-width {
-  grid-column: 1 / -1;
+.cta-box {
+  max-width: 660px;
+  margin: 0 auto;
+  width: 100%;
 }
-
-.stat-value {
-  font-family: var(--font-serif);
-  font-size: 1.8rem;
+.cta-box p {
+  color: var(--text2);
+  margin-bottom: 36px;
+  font-size: .96rem;
+}
+.example-who {
+  font-family: var(--font-cond);
+  font-size: .82rem;
   font-weight: 700;
-  color: var(--accent-gold);
-  margin-bottom: 6px;
-  text-transform: uppercase;
-}
-
-.stat-label {
-  font-size: 0.72rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--teal2);
+  margin-bottom: 10px;
+  display: block;
+}
+.price-display {
+  font-family: var(--font-title);
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  color: var(--gold3);
+  font-weight: 700;
+  margin: 15px 0;
+}
+.price-display span {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--text3);
+  font-weight: 400;
+}
+.price-note {
+  background: var(--gold-lt);
+  border: 1px solid rgba(176,141,79,.30);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-size: .88rem;
+  color: var(--text);
+  margin-top: 32px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  text-align: left;
+}
+.price-note::before {
+  content: '💬';
+  font-size: 1.1rem;
+  flex-shrink: 0;
 }
 
-/* =========================================================
-   RESPONSIVE (Tablette / Desktop)
-   ========================================================= */
-@media (min-width: 768px) {
-  .hero-title {
-    font-size: 3rem;
+/* --- 12. FOOTER --- */
+footer {
+  background: var(--bg-navy);
+  color: var(--text-dim);
+  padding: 40px 24px;
+  text-align: center;
+}
+.footer-logo-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.footer-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: var(--gold-lt);
+  border-radius: 50%;
+  padding: 6px;
+}
+
+/* --- 13. RESPONSIVE --- */
+@media (max-width: 720px) {
+  nav {
+    padding: 0 16px;
+    height: 60px;
   }
-  .hero-logo {
-    width: 120px;
-    height: 120px;
+  .nav-brand-name {
+    font-size: .95rem;
   }
-  .hero-description {
-    max-width: 500px;
-    font-size: 1rem;
+  .hero {
+    min-height: 76vh;
+    padding: 48px 16px;
   }
-  .hero-actions {
-    max-width: 440px;
+  .hero-stats {
+    margin-top: 40px;
+    padding-top: 28px;
+    gap: 20px;
   }
-  .stats-grid {
-    max-width: 480px;
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+  section[id] {
+    scroll-margin-top: 72px;
   }
 }
