@@ -3,13 +3,13 @@
    ========================================================= */
 :root {
   /* Fonds */
-  --bg-header: #161616;        /* Header sombre neutre */
+  --bg-header: #050B1A;        /* Header fondu dans le bleu nuit */
   --bg-main: #050B1A;          /* Fond bleu nuit profond */
   --bg-card: #0B152C;          /* Fond des blocs/boutons secondaires */
   
   /* Textes (Fini le gris terne, place au gris bleuté clair) */
   --text-primary: #FFFFFF;     /* Titres blancs */
-  --text-secondary: #CBD5E1;   /* Paragraphes : gris bleuté très clair */
+  --text-secondary: #CBD5E1;   /* Paragraphe "Une dérivation..." : gris bleuté clair */
   --text-muted: #94A3B8;       /* Sous-titres : gris bleuté moyen */
   
   /* Accents */
@@ -77,7 +77,6 @@ header, .header {
   border-radius: 50%;
   background: transparent;
   object-fit: contain;
-  /* Si l'image a un fond gris incrusté, filtre pour l'assombrir/l'intégrer */
   filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.5));
 }
 
@@ -164,7 +163,6 @@ header, .header {
   border-radius: 50%;
   object-fit: contain;
   margin-bottom: 20px;
-  /* Neutralise le cercle gris clair si l'image est un PNG avec fond */
   background: radial-gradient(circle, #1E3A8A 0%, #050B1A 100%);
   padding: 6px;
   border: 2px solid var(--accent-blue);
@@ -194,13 +192,17 @@ header, .header {
   line-height: 1.5;
 }
 
-/* Paragraphe descriptif */
+/* =========================================================
+   PARAGRAPHE "Une dérivation immuable..." (CORRIGÉ)
+   ========================================================= */
 .hero-description {
   font-size: 0.95rem;
-  color: var(--text-secondary); /* Grès bleuté clair au lieu du gris terne */
+  color: var(--text-secondary); /* #CBD5E1 : gris bleuté très clair */
   max-width: 360px;
   margin: 0 auto 32px;
   line-height: 1.7;
+  font-weight: 400;
+  letter-spacing: 0.2px;
 }
 
 /* =========================================================
@@ -240,7 +242,7 @@ header, .header {
   flex: 1;
   background-color: var(--bg-card);
   color: var(--text-primary);
-  border: 1px solid var(--border-blue); /* Bordure bleue au lieu du gris */
+  border: 1px solid var(--border-blue);
   padding: 14px 18px;
   border-radius: 8px;
   font-size: 0.8rem;
@@ -302,7 +304,7 @@ header, .header {
   font-size: 0.72rem;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--text-muted); /* Gris bleuté au lieu de gris neutre */
+  color: var(--text-muted);
 }
 
 /* =========================================================
