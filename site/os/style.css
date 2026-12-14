@@ -35,7 +35,7 @@
   --text2:        #4a4a4a;
   --text3:        #6f6f6f;
   --text-inv:     #ffffff;
-  --text-dim:     #c9d2db;   /* <-- Gris bleuté clair pour le texte sur fond navy */
+  --text-dim:     #dbe4ee;   /* CORRIGÉ : gris bleuté clair (avant #c9d2db trop terne) */
 
   /* Séparateurs & cartes */
   --sep:          #e3ded4;
@@ -247,19 +247,13 @@ nav {
   letter-spacing: 2px;
   margin-bottom: 28px;
 }
-
-/* =========================================================
-   CORRECTION ICI : paragraphe "Une dérivation immuable..."
-   ========================================================= */
 .hero-desc {
   font-size: clamp(.95rem, 1.5vw, 1.05rem);
-  color: #dce4ec; /* <-- Gris bleuté très clair (avant : --text-dim #c9d2db trop terne) */
+  color: var(--text-dim);     /* CORRIGÉ via la variable : #dbe4ee */
   max-width: 640px;
   margin: 0 auto 40px;
-  line-height: 1.75;
-  font-weight: 400;
+  line-height: 1.7;
 }
-
 .hero-actions {
   display: flex;
   gap: 16px;
@@ -284,7 +278,7 @@ nav {
 }
 .hero-stat-lbl {
   font-size: .75rem;
-  color: #dce4ec; /* <-- Harmonisé avec le paragraphe */
+  color: var(--text-dim);     /* CORRIGÉ via la variable : #dbe4ee */
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
