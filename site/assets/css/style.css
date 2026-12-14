@@ -35,7 +35,7 @@
 
   /* ── Texte sur fond navy ── */
   --text-inv: #ffffff;
-  --text-dim: #c9d2db;
+  --text-dim: #dce6f0;   /* CORRIGÉ : gris bleuté très clair (avant #c9d2db) */
 
   /* ── Séparateurs & cartes ── */
   --sep:      #e3ded4;
@@ -150,8 +150,9 @@ nav{
   color:var(--gold2);letter-spacing:2.5px;margin-bottom:24px;
 }
 .hero-desc{
-  font-size:1.05rem;color:var(--text-dim);
+  font-size:1.05rem;color:var(--text-dim);   /* CORRIGÉ via --text-dim */
   max-width:560px;margin:0 auto 40px;line-height:1.8;
+  font-weight:400;
 }
 .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
 
@@ -192,7 +193,7 @@ nav{
   color:var(--gold2);font-weight:700;display:block;
 }
 .hero-stat-lbl{
-  font-size:.78rem;color:var(--text-dim);
+  font-size:.78rem;color:var(--text-dim);    /* CORRIGÉ via --text-dim */
   letter-spacing:1.5px;text-transform:uppercase;
 }
 
