@@ -36,7 +36,7 @@
                 Une dérivation immuable de Fedora préconfigurée pour Django. Bâtissez, déployez et distribuez des solutions à interactions sociales en local ou sur Internet, sans dépendance logicielle.
             </p>
             <div class="hero-actions">
-                <a href="https://drive.google.com/file/d/1fcurI6dXjwnAq0osKWEO2rNT1u6eKpfK/view?usp=drivesdk" class="btn-primary">Télécharger (zip)</a>
+                <a href="https://drive.google.com/file/d/1WkBe7PjbA0EMKm96lNgRA9BxuWBEbmqM/view?usp=drive_link" class="btn-primary">Télécharger (ISO)</a>
                 <a href="#installation" class="btn-outline btn-sm">Installer</a>
             </div>
             
@@ -97,13 +97,34 @@
             <h2 class="section-title">Comment l'utiliser</h2>
             <span class="gold-rule"></span>
         </div>
-        <ol style="max-width:760px; margin:0 auto; padding-left:24px; line-height:1.9;">
-            <li>Télécharger le fichier zip avec le bouton « Télécharger ».</li>
-            <li>Décompresser le zip.</li>
-            <li>Prendre les dossiers nécessaires.</li>
-            <li>Les placer à la racine, exactement comme ceci :</li>
-            <li>Tout part ensuite de <code>Gykhamine/gy/gy.py</code>.</li>
-        </ol>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-card-icon">🪟</div>
+                <h3>Depuis Windows</h3>
+                <p style="line-height:1.9;"><strong>GUI — Rufus :</strong> télécharger <a href="https://rufus.ie" target="_blank" rel="noopener">Rufus</a>, sélectionner la clé USB, choisir <code>gykhamine.iso</code> via « SÉLECTIONNER », laisser GPT/UEFI par défaut, cliquer sur « DÉMARRER » et confirmer l'effacement.</p>
+                <p style="line-height:1.9;"><strong>GUI — Ventoy :</strong> télécharger <a href="https://www.ventoy.net" target="_blank" rel="noopener">Ventoy</a>, lancer <code>Ventoy2Disk.exe</code>, sélectionner la clé, cliquer sur « Install », puis glisser-déposer <code>gykhamine.iso</code> à la racine.</p>
+                <p style="line-height:1.9;"><strong>CLI — Ventoy :</strong> dans une invite de commandes administrateur, dans le dossier Ventoy :</p>
+                <pre style="background:#0a0a0a; border:1px solid #2a2a2a; border-radius:8px; padding:12px 16px; overflow-x:auto; font-size:0.9em; margin:12px 0;"><code>Ventoy2Disk.exe VTOYCLI /I /Drive:X:
+copy gykhamine.iso X:\</code></pre>
+                <p style="font-size:0.9em; opacity:0.8; margin-top:12px;">⚠️ Remplacez <code>X:</code> par la lettre réelle de votre clé — une erreur effacera le disque choisi. Redémarrer ensuite et sélectionner la clé USB dans le menu de boot (F12 / F2 / Échap selon la marque).</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-card-icon">🐧</div>
+                <h3>Depuis Linux</h3>
+                <p style="line-height:1.9;"><strong>CLI — dd :</strong> identifier la clé avec <code>lsblk</code> (ex. <code>/dev/sdb</code>) puis graver :</p>
+                <pre style="background:#0a0a0a; border:1px solid #2a2a2a; border-radius:8px; padding:12px 16px; overflow-x:auto; font-size:0.9em; margin:12px 0;"><code>sudo dd if=gykhamine.iso of=/dev/sdX bs=4M status=progress oflag=sync</code></pre>
+                <p style="line-height:1.9;"><strong>GUI — Gestionnaire de disques :</strong> ouvrir <strong>GNOME Disks</strong> (<em>Disques</em>), sélectionner la clé USB, cliquer sur ⋮ → « Restaurer l'image disque… », choisir <code>gykhamine.iso</code> et confirmer.</p>
+                <p style="line-height:1.9;"><strong>GUI — Ventoy :</strong> télécharger <a href="https://www.ventoy.net" target="_blank" rel="noopener">Ventoy</a> pour Linux, installer sur la clé, puis copier <code>gykhamine.iso</code> à la racine.</p>
+                <p style="font-size:0.9em; opacity:0.8; margin-top:12px;">⚠️ Remplacez <code>/dev/sdX</code> par le périphérique réel de votre clé — une erreur effacera le disque choisi. Sur KDE, l'outil équivalent est <a href="https://apps.kde.org/partitionmanager/" target="_blank" rel="noopener">KDE Partition Manager</a> ou <a href="https://etcher.balena.io" target="_blank" rel="noopener">BalenaEtcher</a>. Redémarrer ensuite et sélectionner la clé USB dans le menu de boot.</p>
+            </div>
+        </div>
+
+        <p style="max-width:760px; margin:24px auto 0; text-align:center; opacity:0.85;">
+            Le système démarre directement en mode live. Aucune installation sur disque n'est requise : toutes les données de l'application sont chargées depuis l'ISO.
+        </p>
+
         <div class="folder-tree" style="max-width:760px; margin:24px auto 0;">
 📁 Racine<br>
 ├── 📁 EFI/<br>
