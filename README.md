@@ -18,6 +18,8 @@
 
   <a href="site/formations/index.html" style="text-decoration: none; color: #12263a; border: 1px solid #b08d4f; padding: 12px 20px; width: 250px; display: block; letter-spacing: 1px;">Formation</a>
 
+  <a href="site/tarifs/index.html" style="text-decoration: none; color: #12263a; border: 1px solid #b08d4f; padding: 12px 20px; width: 250px; display: block; letter-spacing: 1px;">Tarifs</a>
+
 </div>
 
 <p style="color: #6f6f6f; font-size: 0.9rem; margin-top: 36px;">Gykhamine OS : tout part de <code>Gykhamine/gy/gy.py</code>.</p>
