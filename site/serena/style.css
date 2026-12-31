@@ -1,0 +1,14 @@
+@import url('../os/style.css');
+
+/* Bannière : mêmes couleurs et polices que la page Gykhamine OS */
+.banner { padding-bottom: 0; align-items: flex-end; }
+.banner-content { max-width: 1100px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 32px; }
+.banner-text { align-self: center; padding-bottom: 60px; }
+.banner-img { width: 100%; max-width: 460px; justify-self: center; }
+.quiet { text-align: center; }
+@media (max-width: 720px) {
+  .banner { padding-bottom: 0; }
+  .banner-content { grid-template-columns: 1fr; gap: 0; }
+  .banner-text { padding-bottom: 24px; }
+  .banner-img { max-width: 320px; }
+}
