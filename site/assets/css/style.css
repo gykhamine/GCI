@@ -659,3 +659,5 @@ footer{
     animation-duration: .32s;
   }
 }
+
+.hero-logo{display:block;margin-left:auto;margin-right:auto;background:transparent;box-shadow:none;}

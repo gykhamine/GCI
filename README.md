@@ -6,6 +6,8 @@
 
 <p style="color: #b08d4f; letter-spacing: 6px; margin: 30px 0 6px;">GCI</p>
 
+<p style="color: #12263a; max-width: 600px; margin: 0 auto 18px; line-height: 1.6;">GCI (Gykhamine Concept Investigation) est un cabinet de recherche sur le développement de technologies d’intelligence artificielle agentique et de systèmes IoT, piloté par la donnée.</p>
+
 <p style="color: #4a4a4a; font-style: italic; font-size: 1.15rem;">Partir de rien pour tout gagner.</p>
 
 <hr style="border: 0; border-top: 1px solid #b08d4f; width: 120px; margin: 30px auto;">
