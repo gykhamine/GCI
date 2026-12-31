@@ -1,0 +1,2 @@
+/* Portrait noir et blanc : disque clair pour le détacher du fond sombre */
+.banner-img.portrait { background: #fff; border-radius: 50% 50% 0 0; padding: 24px 12px 0; align-self: end; }

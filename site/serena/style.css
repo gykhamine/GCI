@@ -32,3 +32,8 @@
 .pas li { margin-bottom: 8px; }
 .pas code { overflow-wrap: anywhere; background: var(--bg2); padding: 1px 6px; border-radius: 4px; }
 @media (max-width: 720px) { .chemins { grid-template-columns: 1fr; } .pas, .texte, .note { font-size: 1.05rem; } }
+
+/* Échange façon notebook : cellule exécutée, puis Out [n] */
+.dialogue > div { padding: 12px 18px; max-width: 85%; min-width: 60%; border-radius: 18px; }
+.dialogue small, .dialogue b { display: block; }
+.dialogue pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; font-size: 1rem; }
