@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Serena — GCI</title>
-  <meta name="description" content="Serena, votre agent personnel au cœur de GYKHAMINE OS.">
+  <meta name="description" content="Serena, l’agente qui fait le travail sur votre ordinateur. Pilotez-la depuis un téléphone, à la maison ou de loin.">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="../assets/statics/3.png">
 </head>
@@ -25,19 +25,119 @@
         <span class="hero-tag">L’IA africaine</span>
         <h1>SERENA</h1>
         <div class="hero-subtitle">Votre agent personnel</div>
-        <p class="hero-desc">Demandez. Elle exécute.</p>
+        <p class="hero-desc">Demandez. Elle exécute. Chez vous, ou à l’autre bout du monde.</p>
         <div class="hero-actions">
           <a href="../os/index.html#installation" class="btn-primary">Installer Serena</a>
+          <a href="#demarrer" class="btn-outline">Comment commencer</a>
         </div>
       </div>
       <img src="../assets/statics/serena.png" class="banner-img" alt="Serena, lunettes et ordinateur dans les bras">
     </div>
   </header>
 
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">Elle ne fait pas que parler</h2>
+      <p class="section-lead">Beaucoup d’assistants vous expliquent comment faire. Serena, elle, le fait, sur votre ordinateur, puis vous montre le résultat.</p>
+      <span class="gold-rule"></span>
+    </div>
+    <div class="dialogue">
+      <p class="moi">Range mes photos dans un dossier par année.</p>
+      <p class="elle">J’écris les gestes à faire, je les exécute et je vous montre ce qui a changé.</p>
+      <p class="moi">Fabrique une page web pour ma petite boutique.</p>
+      <p class="elle">Je la crée, je l’allume, et vous la regardez depuis votre téléphone.</p>
+    </div>
+    <p class="texte">Elle peut aussi écrire des programmes et les essayer, retrouver un fichier, écouter votre voix, garder les versions de votre travail et le partager avec vos appareils.</p>
+  </section>
+
+  <section class="fond">
+    <div class="section-header">
+      <h2 class="section-title">Une maison vide, pleine d’outils</h2>
+      <p class="section-lead">Sur un ordinateur ordinaire, vous cherchez la bonne application, puis le bon bouton. Sur GYKHAMINE OS, il n’y a rien à chercher.</p>
+      <span class="gold-rule"></span>
+    </div>
+    <p class="texte">Quand l’ordinateur s’allume, Serena est la première à entrer, et la seule que vous voyez. C’est elle, l’écran d’accueil.</p>
+    <p class="texte">Derrière les murs, la boîte à outils est énorme : près de 2 000 outils et briques sont déjà rangés là. Vous n’avez pas besoin de les connaître. Vous dites ce que vous voulez, Serena prend les bons outils.</p>
+    <p class="texte">Il manque un outil ? La maison grandit : on ajoute à Serena des extensions, des plugins et de nouveaux modèles d’intelligence artificielle.</p>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <h2 class="section-title">Votre ordinateur reste à la maison, Serena vous suit</h2>
+      <p class="section-lead">Laissez votre PC allumé chez vous. Il devient votre serveur. Avec un téléphone, vous ouvrez Serena dans une page web et elle travaille là-bas pour vous.</p>
+      <span class="gold-rule"></span>
+    </div>
+    <div class="chemins">
+      <div>
+        <h3>À la maison</h3>
+        <p>Le téléphone et le PC sont sur le même Wi-Fi. Vous visez un QR code, vous tapez le code secret, vous y êtes.</p>
+      </div>
+      <div>
+        <h3>De n’importe où</h3>
+        <p>Serena passe par le réseau Tor et reçoit une adresse qui finit par <b>.onion</b>. Pas besoin d’adresse IP publique, pas besoin de nom de domaine, pas de réglage sur la box.</p>
+      </div>
+    </div>
+    <p class="note">De loin, installez « Tor Browser » sur le téléphone. C’est un peu plus lent que le Wi-Fi. Le PC doit rester allumé et connecté à Internet.</p>
+  </section>
+
+  <section class="fond" id="demarrer">
+    <div class="section-header">
+      <h2 class="section-title">Commencer, pas à pas</h2>
+      <p class="section-lead">On fait tout une première fois sur le PC. Ensuite, le téléphone suffit.</p>
+      <span class="gold-rule"></span>
+    </div>
+
+    <h3 class="etape-titre">1. Mettre Serena à jour</h3>
+    <ol class="pas">
+      <li>Branchez le PC à Internet.</li>
+      <li>À côté du logo, ouvrez le menu <b>⋯</b> et choisissez <b>Mettre à jour Serena</b>.</li>
+      <li>La première fois, dans <b>Options avancées</b>, choisissez <b>Dépôt Git / GitHub</b> et écrivez l’adresse <code>https://github.com/gykhamine/serena.git</code></li>
+      <li>Appuyez sur <b>Analyser</b>, puis sur <b>Mettre à jour et redémarrer Serena</b>.</li>
+      <li>Les fois suivantes, un seul bouton : <b>Mettre à jour maintenant</b>.</li>
+    </ol>
+    <p class="note">Enregistrez votre travail avant : Serena redémarre. Si elle dit que le support est en lecture seule, installez-la sur une clé ou un disque où l’on peut écrire.</p>
+
+    <h3 class="etape-titre">2. Allumer le serveur de fichiers</h3>
+    <ol class="pas">
+      <li>La fenêtre <b>Serena</b>, avec les QR codes, s’ouvre au démarrage. Sinon : <b>Panneau de contrôle</b>, <b>Serveur de fichiers</b>, <b>Panneau du serveur et QR code</b>.</li>
+      <li>Dans l’onglet <b>Serveur</b>, appuyez sur <b>Lancer le serveur</b>.</li>
+    </ol>
+
+    <h3 class="etape-titre">3. Faire les premiers réglages</h3>
+    <ol class="pas">
+      <li>Dans l’onglet <b>Serveur</b>, choisissez <b>Qui peut se connecter</b>. Pour débuter, gardez <b>Réseau local seulement</b>.</li>
+      <li>Changez le <b>code de connexion</b> : c’est la clé de la porte.</li>
+      <li>Choisissez un <b>code administrateur</b> d’au moins 8 caractères : c’est la clé du coffre. Ne le donnez à personne.</li>
+      <li>Si vous voulez, remplissez <b>Mon profil</b>.</li>
+    </ol>
+
+    <h3 class="etape-titre">4. Entrer depuis le téléphone</h3>
+    <ol class="pas">
+      <li>Sur le PC, onglet <b>QR codes</b>, appuyez sur <b>Afficher les codes et leurs QR codes</b>.</li>
+      <li>Avec le téléphone, visez le QR code de l’adresse sur le réseau.</li>
+      <li>Tapez le code de connexion. Bienvenue chez Serena.</li>
+    </ol>
+
+    <h3 class="etape-titre">5. Lui donner son intelligence</h3>
+    <ol class="pas">
+      <li>Dans la page web, ouvrez l’onglet <b>IA Serena</b>, puis <b>Source de l’IA</b>.</li>
+      <li>Au choix : une IA qui vit dans votre PC (installez un modèle avec <b>Installer un modèle</b>), ou une IA d’un service extérieur avec son adresse et son jeton.</li>
+      <li>Demandez-lui votre première tâche.</li>
+    </ol>
+    <p class="note">Avec l’IA dans votre PC, vos demandes restent chez vous. Avec un service extérieur, elles lui sont envoyées.</p>
+
+    <h3 class="etape-titre">6. Sortir de la maison</h3>
+    <ol class="pas">
+      <li>Sur le PC, dans <b>Panneau de contrôle</b>, allumez <b>Serveur de fichiers (.onion)</b>.</li>
+      <li>Onglet <b>QR codes</b> : visez le QR code de l’adresse Tor avec Tor Browser.</li>
+      <li>Gardez cette adresse et vos codes pour vous. Qui les possède peut entrer.</li>
+    </ol>
+  </section>
+
   <section class="quiet">
     <div class="section-header">
       <h2 class="section-title">Un atelier à vous</h2>
-      <p class="section-lead">Serena ne se contente pas de répondre. Elle reçoit vos instructions en Python, fait le travail sur votre machine et vous rend le résultat.</p>
+      <p class="section-lead">Votre machine, vos fichiers, votre agente. Vous commencez par une phrase.</p>
       <span class="gold-rule"></span>
     </div>
     <a href="../os/index.html" class="btn-outline">Découvrir GYKHAMINE OS</a>
