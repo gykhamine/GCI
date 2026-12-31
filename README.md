@@ -1,33 +1,25 @@
-<div style="background-color: #000000; color: #ffffff; font-family: 'Courier New', Courier, monospace; padding: 40px; text-align: center; border: 1px solid #333; border-radius: 8px; box-shadow: 0 0 20px rgba(0,255,255,0.1);">
+<div style="background-color: #ffffff; color: #12263a; font-family: 'Cinzel', Palatino, Georgia, serif; padding: 24px 12px; text-align: center;">
 
-<img src="site/assets/statics/3.png" width="150" alt="GCI Logo" style="filter: drop-shadow(0 0 5px rgba(255,255,255,0.5)); margin-bottom: 20px;">
+<img src="site/assets/statics/trilogie-titre.svg" width="100%" alt="Gykhamine Trilogie" style="max-width: 900px;">
 
-<h1 style="color: #ffffff; font-family: 'Cinzel', serif; letter-spacing: 4px; margin-bottom: 10px; text-shadow: 0 0 10px rgba(255,255,255,0.8);">GCI</h1>
+<p align="center"><a href="site/assets/statics/affiche-agent-gy.jpg"><img src="site/assets/statics/carte-agent-gy.svg" width="32%" alt="Voir l’affiche de Agent GY"></a> <a href="site/assets/statics/affiche-serena.jpg"><img src="site/assets/statics/carte-serena.svg" width="32%" alt="Voir l’affiche de Serena"></a> <a href="site/assets/statics/affiche-black-ops.jpg"><img src="site/assets/statics/carte-black-ops.svg" width="32%" alt="Voir l’affiche de Black Ops"></a></p>
 
-<p style="color: #888888; font-style: italic; font-size: 1.1rem; margin-bottom: 40px;">
-  &gt; Partir de rien pour tout gagner_
-</p>
+<p style="color: #b08d4f; letter-spacing: 6px; margin: 30px 0 6px;">GCI</p>
 
-<hr style="border: 0; border-top: 1px solid #333; margin-bottom: 40px;">
+<p style="color: #4a4a4a; font-style: italic; font-size: 1.15rem;">Partir de rien pour tout gagner.</p>
 
+<hr style="border: 0; border-top: 1px solid #b08d4f; width: 120px; margin: 30px auto;">
 
-<div style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: center;">
 
-  <a href="site/os/index.html" style="text-decoration: none; color: #00ffff; font-weight: bold; border: 1px solid #00ffff; padding: 10px 20px; border-radius: 4px; transition: all 0.3s; width: 250px; display: block; text-shadow: 0 0 5px #00ffff;" onmouseover="this.style.backgroundColor='#00ffff';this.style.color='#000000';" onmouseout="this.style.backgroundColor='transparent';this.style.color='#00ffff';">
-    [ Gykhamine OS ]
-  </a>
+  <a href="site/os/index.html" style="text-decoration: none; color: #12263a; border: 1px solid #b08d4f; padding: 12px 20px; width: 250px; display: block; letter-spacing: 1px;">Gykhamine OS</a>
 
-  <a href="site/index.html" style="text-decoration: none; color: #ffffff; border: 1px solid #333; padding: 10px 20px; border-radius: 4px; transition: all 0.3s; width: 250px; display: block;" onmouseover="this.style.borderColor='#ffffff';this.style.boxShadow='0 0 10px rgba(255,255,255,0.2)';" onmouseout="this.style.borderColor='#333';this.style.boxShadow='none';">
-    Qui sommes-nous ?
-  </a>
+  <a href="site/index.html" style="text-decoration: none; color: #12263a; border: 1px solid #b08d4f; padding: 12px 20px; width: 250px; display: block; letter-spacing: 1px;">Qui sommes-nous ?</a>
 
-  <a href="site/formations/index.html" style="text-decoration: none; color: #ffffff; border: 1px solid #333; padding: 10px 20px; border-radius: 4px; transition: all 0.3s; width: 250px; display: block;" onmouseover="this.style.borderColor='#ffffff';this.style.boxShadow='0 0 10px rgba(255,255,255,0.2)';" onmouseout="this.style.borderColor='#333';this.style.boxShadow='none';">
-    Formation
-  </a>
+  <a href="site/formations/index.html" style="text-decoration: none; color: #12263a; border: 1px solid #b08d4f; padding: 12px 20px; width: 250px; display: block; letter-spacing: 1px;">Formation</a>
+
 </div>
 
-<p style="color:#888888; font-size:0.9rem; margin-top:40px;">
-  Gykhamine OS : tout part de <code>Gykhamine/gy/gy.py</code>.
-</p>
+<p style="color: #6f6f6f; font-size: 0.9rem; margin-top: 36px;">Gykhamine OS : tout part de <code>Gykhamine/gy/gy.py</code>.</p>
 
 </div>
